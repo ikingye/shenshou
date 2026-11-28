@@ -2,7 +2,22 @@
 
 《大中华寻宝记》神兽同人横版闯关小游戏 —— **单文件、零依赖**，手机和电脑浏览器打开就能玩。
 
-一只 `index.html` 就是全部，没有构建步骤、没有后端、没有外部请求。
+## 在线游玩
+
+GitHub Pages：https://ikingye.github.io/shenshou/
+
+当前自定义域名会跳转到：https://kingye.me/shenshou/
+
+## 目录结构
+
+```text
+src/platformer.html   游戏源文件（改这里）
+tools/build-site.mjs  生成根目录 index.html
+tools/verify.mjs      无头回归与发布产物检查
+tools/trace.mjs       自动闯关轨迹调试
+index.html            GitHub Pages 发布产物（勿直接编辑）
+.nojekyll             跳过 Jekyll 处理
+```
 
 ## 玩法
 
@@ -15,15 +30,20 @@
 - 手机：**横屏**游玩，左下角方向键、右下角冲刺/跳跃；点右上角 `⛶` 全屏更爽
 - 进度（已通关关卡）存在浏览器本地，换设备不同步
 
-## 发布到 GitHub Pages
+## 构建与校验
 
-1. 新建一个 **public** 仓库
-2. 把本目录里的 `index.html`、`.nojekyll`（和这个 README）推到仓库**根目录**
-3. 仓库 `Settings` → `Pages` → Source 选 `Deploy from a branch`，
-   Branch 选 `main`、目录选 `/ (root)`，保存
-4. 等 1 分钟左右，访问 `https://<你的用户名>.github.io/<仓库名>/`
+- 普通克隆：`node tools/build-site.mjs`，再运行 `node tools/verify.mjs`
+- aw 管理仓库：在 task 目录按 `.aw/ADMIN.md` 的规则通过 `aw heavy-check run -- ...` 执行构建/回归，不要把 `node` 构建直接跑在本机
+- 源码入口：`src/platformer.html`；GitHub Pages 发布产物：根目录 `index.html`
 
-之后任何人用手机浏览器打开这个网址就能玩，不需要装任何东西。
+本仓库由 aw 管理时，请不要在分支工作区直接改源码或提交；按 aw 流程创建 task，在 task 目录完成修改、记录证据并提交给主 agent 审查/合并。`tools/publish-pages.sh` 在 aw 工作区会拒绝绕过 task 直接提交。
+
+## GitHub Pages
+
+- Source：`Deploy from a branch`
+- Branch：`main`
+- Folder：`/ (root)`
+- 发布文件：`index.html`、`.nojekyll`、`README.md`
 
 ## 说明
 
